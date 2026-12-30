@@ -1,0 +1,23 @@
+[tools]
+gradle = "9.9.4"
+java = "17"
+
+[tasks.check]
+run = "git diff --check"
+
+[tasks."app:build"]
+run = "gradle build"
+dir = "app"
+
+[tasks."app:test"]
+run = "gradle test"
+dir = "app"
+
+[tasks.build]
+run = "./gradlew build"
+
+[tasks.test]
+run = "./gradlew test"
+
+[tasks.lint]
+run = "./gradlew --no-daemon --console=plain lint"

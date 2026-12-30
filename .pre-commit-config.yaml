@@ -1,0 +1,27 @@
+repos:
+  - repo: local
+    hooks:
+      - id: yamllint
+        name: yamllint
+        entry: yamllint -c .yamllint.yml
+        language: system
+        types: [yaml]
+
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
+
+      - id: typos
+        name: typos
+        entry: typos
+        language: system
+        types_or: [kotlin, xml, markdown, toml, yaml]
+
+      - id: android-lint
+        name: android-lint
+        entry: bash -c 'ANDROID_HOME="${ANDROID_HOME:-/opt/android-sdk}" RUNNER_TEMP="${RUNNER_TEMP:-/tmp}" ./gradlew --no-daemon --console=plain --offline lint < /dev/null'
+        language: system
+        pass_filenames: false
+        files: ^(app/|build\.gradle\.kts$|settings\.gradle\.kts$|gradle\.properties$|gradle/)
